@@ -1,0 +1,18 @@
+<h1>Add a New Task</h1>
+
+<%= form_with model: @task do |f| %>
+  <div>
+    <%= f.label :title %>
+    <%= f.text_field :title %>
+  </div>
+
+  <div>
+    <%= f.label :details %>
+    <%= f.text_area :details %>
+  </div>
+
+  <%= f.submit "Create Task" %>
+<% end %>
+
+<hr>
+<%= link_to "Cancel and go back", tasks_path %>

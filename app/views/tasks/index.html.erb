@@ -1,0 +1,34 @@
+<div class="d-flex align-items-center justify-content-between mb-4">
+  <h1>My Tasks:</h1>
+  <%= link_to "+", new_task_path, class: "btn btn-primary fw-bold" %>
+</div>
+
+<ul class="list-group">
+  <% @tasks.each do |task| %>
+    <li class="list-group-item d-flex align-items-center justify-content-between">
+
+      <div class="d-flex align-items-center">
+        <% if task.completed %>
+          <i class="fa-regular fa-square-check me-3 text-success"></i>
+        <% else %>
+          <i class="fa-regular fa-square me-3 text-muted"></i>
+        <% end %>
+
+        <%= link_to task.title, task_path(task), class: "text-decoration-none text-dark fw-bold" %>
+      </div>
+
+      <div class="actions">
+        <%= link_to edit_task_path(task), class: "text-secondary me-2" do %>
+          <i class="fa-solid fa-pen-to-square"></i>
+        <% end %>
+
+        <%= link_to task_path(task),
+                    class: "text-danger",
+                    data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } do %>
+          <i class="fa-solid fa-trash-can"></i>
+        <% end %>
+      </div>
+
+    </li>
+  <% end %>
+</ul>
